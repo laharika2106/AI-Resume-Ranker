@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TalentMatch AI</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header>
+
+    <div class="hero">
+
+        <h1>🤖 TalentMatch AI</h1>
+
+        <p>Intelligent Resume Screening & Candidate Ranking System</p>
+
+        <div class="features">
+
+            <div class="feature-card">
+                <h2>📄</h2>
+                <h3>Resume Screening</h3>
+                <p>Analyze multiple resumes instantly.</p>
+            </div>
+
+            <div class="feature-card">
+                <h2>🧠</h2>
+                <h3>Skill Matching</h3>
+                <p>AI-powered skill extraction and matching.</p>
+            </div>
+
+            <div class="feature-card">
+                <h2>🏆</h2>
+                <h3>Candidate Ranking</h3>
+                <p>Automatically rank the best candidates.</p>
+            </div>
+
+            <div class="feature-card">
+                <h2>📊</h2>
+                <h3>Excel Report</h3>
+                <p>Download ranked candidate reports.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</header>
+
+<div class="container">
+
+    <form method="POST" enctype="multipart/form-data">
+
+        <label>Job Description</label>
+
+        <textarea
+            name="job_description"
+            rows="8"
+            placeholder="Paste the Job Description here..."
+            required></textarea>
+
+        <label>Upload Resume PDFs</label>
+
+        <input
+            type="file"
+            name="resumes"
+            multiple
+            accept=".pdf"
+            required>
+
+        <button type="submit">
+            🚀 Analyze Candidates
+        </button>
+
+    </form>
+
+    {% if top %}
+
+    <div class="stats">
+
+        <div class="stat-card">
+            <h2>{{ total }}</h2>
+            <p>Total Candidates</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>{{ highest }}%</h2>
+            <p>Highest Score</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>{{ average }}%</h2>
+            <p>Average Score</p>
+        </div>
+
+    </div>
+
+    <div class="top-card">
+
+        <h2>🏆 Best Candidate</h2>
+
+        <h1>{{ top["Candidate"] }}</h1>
+
+        <h3>{{ top["Overall Score"] }}%</h3>
+
+        <p>Recommended for Interview</p>
+
+    </div>
+
+    {% endif %}
+
+    {% if table %}
+
+    <div class="table-section">
+
+        <h2>Candidate Rankings</h2>
+
+        {{ table|safe }}
+
+        <br><br>
+
+        <a href="/download">
+            <button class="download">
+                📥 Download Excel Report
+            </button>
+        </a>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+<footer>
+
+    <p>TalentMatch AI © 2026</p>
+
+</footer>
+
+</body>
+
+</html>
